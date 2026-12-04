@@ -1,6 +1,8 @@
 
 const express = require('express');
 const session = require('express-session');
+const PgStore = require('connect-pg-simple')(session);
+const bd = require('./conexao');
 require('dotenv').config();
 
 const rota_usuario = require('./routes/usuarios');
@@ -21,6 +23,25 @@ app.use(express.static('public'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.set('trust proxy', 1);
+app.use(session({
+store: new PgStore({ pool: bd, tableName: 'session',
+pruneSessionInterval: false }),
+secret: process.env.SESSION_KEY,
+resave: false,
+saveUninitialized: false,
+cookie: {
+maxAge: 900000,
+httpOnly: true,
+sameSite: 'lax',
+secure: process.env.VERCEL === '1'
+}
+}));
+app.use((req, res, next) =&gt; {
+res.locals.usuarioLogado = req.session.user || null;
+next();
+});
+
 // SESSÃO - precisa vir antes das rotas
 app.use(session({
     secret: process.env.SESSION_KEY,
@@ -31,12 +52,6 @@ app.use(session({
         httpOnly: true
     }
 }));
-
-// Disponibiliza o usuário nas páginas EJS
-app.use((req, res, next) => {
-    res.locals.usuarioLogado = req.session.user || null;
-    next();
-});
 
 // Verifica se o usuário está logado
 function verificarLogin(req, res, next) {
@@ -82,6 +97,13 @@ app.get('/logout', (req, res) => {
 
 
 
+// app.listen(port, () => {
+//     console.log(`Servidor executando em: http://localhost:${port}`);
+// });
 app.listen(port, () => {
-    console.log(`Servidor executando em: http://localhost:${port}`);
+if (!process.env.VERCEL) {
+console.log(`Servidor executando em: http://localhost:${port}` );
 });
+}
+
+module.exports = app;
