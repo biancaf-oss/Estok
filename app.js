@@ -37,7 +37,7 @@ sameSite: 'lax',
 secure: process.env.VERCEL === '1'
 }
 }));
-app.use((req, res, next) =&gt; {
+app.use((req, res, next) => {
 res.locals.usuarioLogado = req.session.user || null;
 next();
 });
@@ -103,7 +103,6 @@ app.get('/logout', (req, res) => {
 app.listen(port, () => {
 if (!process.env.VERCEL) {
 console.log(`Servidor executando em: http://localhost:${port}` );
-});
-}
+}});
 
 module.exports = app;
