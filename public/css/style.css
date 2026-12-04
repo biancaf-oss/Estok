@@ -175,6 +175,8 @@ h1 {
 /* Estilos para a tabela */
 .tabela-container {
     overflow-x: auto; /* Permite rolagem em telas pequenas */
+    width: 80%; 
+    margin: 0 auto;
 }
 
 table {
@@ -557,6 +559,7 @@ td {
         padding-inline: 0px;
         align-items: flex-start;
         justify-content: space-between;
+        padding-left: 100px;
     }
     .card-login {
         max-width: 80%;
