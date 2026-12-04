@@ -131,6 +131,7 @@ h1 {
     max-width: 1000px;
     box-sizing: border-box;
     min-width: 464px;
+    padding-left: 80px;
 }
 
 /* Mensagem de alerta */
