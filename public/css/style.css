@@ -566,7 +566,7 @@ td {
         flex: 1;
     }
     footer {
-        padding-left: 50px; 
+        padding-left: 100px; 
     }
     header{
         width: 60px;
@@ -608,10 +608,7 @@ td {
     }
     .estrutura-layout {
         margin-left: 80px; 
-        width: 90%;
-    }
-    .main-content{
-        /* margin-left: 80px; */
+        width: 100%;
     }
 }
 
