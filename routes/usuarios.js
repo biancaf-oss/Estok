@@ -94,7 +94,7 @@ router.post('/pesquisar', async(req,res) =>{
     try{
          const { pesquisa } = req.body;
          const resultado = await bd.query(
-            'SELECT id_usuario, nome, usuario FROM usuarios WHERE nome ILIKE $1', [`%${pesquisa}`]
+            'SELECT id_usuario, nome, usuario FROM usuarios WHERE nome ILIKE $1', [`%${pesquisa}%`]
          );
          res.render('usuario', {
             usuarios: resultado.rows,
