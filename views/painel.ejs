@@ -1,0 +1,221 @@
+<!-- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<canvas id="meuGrafico"></canvas>
+<script>
+    const dados = {
+        labels: ["Janeiro", "Fevereiro", "Março"],
+        datasets: [{
+            label: 'Meu primeiro gráfico',
+            data: [30,15,20],
+            backgroundColor: [
+                'rgba(155, 99, 132, 0.4)',
+                'rgba(155, 159, 64, 0.4)',
+                'rgba(255, 205, 86, 0.4)',
+            ]
+        }]
+    };
+    new Chart(
+        document.getElementById('meuGrafico'),
+        {
+            type: "bar",
+            data: dados,
+            options: {
+                indexAxis: 'x',
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        }
+    );
+</script> -->
+
+<main>
+    <br>
+    <h1>Painel</h1>
+    <% if (mensagem) { %>
+        <p>
+            <%= mensagem %>
+        </p>
+    <% } %>
+</main>
+<!-- Importa a biblioteca Chart.js de um CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+    .dashboard-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px;
+    }
+
+.dashboard-card {
+        background-color: #f7f3e9;
+        border: 1px solid #d4c0a5;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+
+
+        flex: 1 1 200px;
+    }
+
+    .dashboard-card-title {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #e76000;
+        margin-bottom: 10px;
+    }
+.dashboard-card-value {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #e76000;
+    }
+    .chart-card {
+        flex: 1 1 400px;
+        height: 400px;
+        position: relative;
+    }
+    .chart-card canvas {
+        width: 100% !important;
+        height: 300px !important;
+    }
+/* Estilos para a tabela */
+    .tabela-container {
+        width: 100%;
+        background-color: #f7f3e9;
+        border: 1px solid #d4c0a5;
+        border-radius: 8px;
+        padding: 20px;
+        overflow-x: auto;
+    }
+</style>
+
+<div class="dashboard-grid">
+    <div class="dashboard-card">
+        <div class="dashboard-card-title">Total de Produtos em Estoque</div>
+        <div class="dashboard-card-value"><%= data.totalEstoque %></div>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-card-title">Total de Categorias</div>
+        <div class="dashboard-card-value"><%= data.totalCategorias %></div>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-card-title">Valor Total em Estoque</div>
+        <div class="dashboard-card-value"><%= data.valorTotalEstoque %></div>
+    </div>
+
+    <div class="dashboard-card">
+        <div class="dashboard-card-title">Produtos Abaixo do Estoque Mínimo</div>
+        <div class="dashboard-card-value"><%= data.produtosAbaixoMinimo %></div>
+    </div>
+
+    <div class="dashboard-card chart-card">
+        <div class="dashboard-card-title">
+            Valor Em Estoque
+        </div>
+        <canvas id="CategoriaChart"></canvas>
+    </div>
+
+    <div class="dashboard-card chart-card">
+        <div class="dashboard-card-title">
+            Estoque por Produto
+        </div>
+        <canvas id="produtoChart"></canvas>
+    </div>
+
+     <div class="tabela-container">
+        <h2 style="font-size: 1.2rem; margin-bottom: 15px; color: #e76000;">
+            Produtos Abaixo do Estoque Mínimo
+        </h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%">ID</th>
+                    <th>Nome</th>
+                    <th>Estoque</th>
+                    <th>Estoque Mínimo</th>
+                    <th>Valor</th>
+                    <th>Imagem</th>
+                    <th>Categoria</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% data.produtosAbaixoMinimoList.forEach( produto => { %>
+                    <tr>
+                        <td> <%= produto.id_produto %></td>
+                        <td><%= produto.nome_produto %></td>
+                        <td><%= produto.estoque %></td>
+                        <td><%= produto.estoque_minimo %></td>
+                        <td> R$ <%= (parseFloat(produto.valor) || 0).toFixed(2).replace('.' , ',') %></td>
+                        <td> <img src="<%= produto.imagem %>" alt="Produto" style="width: 3rem; height: 3rem; margin-right: 0.5rem; object-fit: cover;"></td>
+                        <td><%= produto.nome_categoria %></td>
+                    </tr>
+                    <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const dadosCategorias = {
+    labels: <%- JSON.stringify(data.categorias.labels) %>,
+    datasets: [{
+        data: <%- JSON.stringify(data.categorias.values) %>,
+        backgroundColor: [
+            'red',
+            'blue',
+            'green',
+            'orange',
+            'purple'
+        ]
+    }]
+    };
+
+    const dadosProdutos = {
+        labels: <%- JSON.stringify(data.produtos.labels) %>,
+        datasets: [{
+            data: <%- JSON.stringify(data.produtos.values) %>,
+            backgroundColor: 'rgba(139, 94, 60, 0.8)'
+        }]
+    };
+
+    const configCategoria = {
+        type: 'bar',
+        data: dadosCategorias,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    };
+
+    const configProduto = {
+        type: 'bar',
+        data: dadosProdutos,
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            }
+        }
+    };
+
+    new Chart(
+        document.getElementById('CategoriaChart'),
+        configCategoria
+    );
+    new Chart(
+        document.getElementById('produtoChart'),
+        configProduto
+    );
+</script>

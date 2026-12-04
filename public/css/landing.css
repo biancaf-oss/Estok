@@ -1,0 +1,210 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+.landing-page {
+margin: 0;
+padding: 0;
+background-color: #fff5ed;
+font-family: 'Inter', sans-serif;
+color: #333;
+}
+/* CABEÇALHO */
+.cabecalho {
+background-color: #ff6f01;
+padding: 20px 8%;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.logo {
+display: flex;
+align-items: center;
+
+}
+.logo img {
+height: 50px; /* Aumente ou diminua esse valor para ajustar o tamanho da logo */
+width: auto;
+display: block;
+}
+.botao-login {
+background-color: white;
+color: #ff6f01;
+padding: 12px 25px;
+border-radius: 8px;
+text-decoration: none;
+font-weight: bold;
+}
+
+/* APRESENTAÇÃO */
+
+.apresentacao {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.apresentacao-texto {
+    flex: 1;
+}
+
+.etiqueta {
+    color: #ff6f01;
+    background-color: #ffe1cc;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.apresentacao h1 {
+    color: #333;
+    text-align: left;
+    font-size: 3.3rem;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.apresentacao h1 span {
+    color: #ff6f01;
+    display: block;
+}
+
+.apresentacao-texto p {
+    color: #666;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.botao-principal {
+    display: inline-block;
+    background-color: #ff6f01;
+    color: white;
+    padding: 16px 25px;
+    margin-top: 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-principal:hover {
+    background-color: #dc5e00;
+    transform: translateY(-3px);
+}
+
+/* ILUSTRAÇÃO */
+
+.apresentacao-imagem img{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.caixa-ilustracao {
+    background-color: white;
+    border: 2px solid #ffe1cc;
+    border-radius: 20px;
+    padding: 50px 30px;
+    text-align: center;
+    max-width: 350px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.caixa-ilustracao span {
+    font-size: 6rem;
+}
+
+.caixa-ilustracao h2 {
+    color: #ff6f01;
+}
+
+.caixa-ilustracao p {
+    color: #777;
+    line-height: 1.6;
+}
+
+/* FUNCIONALIDADES */
+
+.funcionalidades {
+    padding: 40px 8% 70px;
+    text-align: center;
+}
+
+.funcionalidades h2 {
+    color: #ff6f01;
+    font-size: 1.8rem;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px 15px;
+    border-radius: 12px;
+    border: 1px solid #ffe1cc;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.card span {
+    font-size: 2.5rem;
+}
+
+.card h3 {
+    color: #ff6f01;
+}
+
+.card p {
+    color: #777;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* RODAPÉ */
+
+.landing-page footer {
+    background-color: #ff6f01;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 800px) {
+    .apresentacao {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .apresentacao h1 {
+        text-align: center;
+        font-size: 2.5rem;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho {
+        padding: 15px 5%;
+    }
+}

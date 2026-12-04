@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESTOK</title>
+   <!--Indica o caminho do arquivo css-->
+   <link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body>
+    <div class="container-principal">
+        <header class="header-main">
+            <div class="header-content">
+                <nav class="nav-menu" id="nav-menu">
+                    <div class="nav-logo">
+                        <img src="/img/logo_estok.png" alt="Ícone de Armazém" class="rounded-lg">
+                    </div>
+                    <ul class="nav-links">
+                        <li><a href="/" class="nav-link">Home</a></li>
+                        <li><a href="/usuarios/listar" class="nav-link">Usuários</a></li>
+                         <li><a href="/categorias/listar" class="nav-link">Categorias</a></li>
+                         <li><a href="/produtos/listar" class="nav-link">Materiais</a></li>
+                        <li><a href="/movimentacoes/listar" class="nav-link">Movimentação</a></li>
+                         <li><a href="/movimentacoes/listar_estoque" class="nav-link">Estoque</a></li>
+                         <% if (typeof usuarioLogado !== 'undefined' && usuarioLogado) { %> 
+                            <li><a href="/logout" class="nav-link">Sair</a></li>
+                            <% } else { %>
+                                <li><a href="/usuarios/login" class="nav-link">Login</a></li>
+                            <% } %>
+                    </ul>
+                    
+                </nav>
+                 <button class="botao-menu" onclick="alterarMenu()">
+                    &#9776;
+                </button>
+            </div>
+        </header>
+        <div class="estrutura-layout">
+            <main class="main-content">
+                <%- body %>
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 SESI / SENAI
+    </footer>
+
+    <script>
+        function alterarMenu() {
+            const menu = document.getElementById("nav-menu");
+            menu.classList.toggle("aberto");
+        }
+   </script>
+</body>
+</html>

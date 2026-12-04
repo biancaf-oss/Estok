@@ -1,0 +1,612 @@
+/* Importa fontes para um estilo mais "gamer" e legível */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap');
+
+/* Estilos globais para a página */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: rgb(255, 243, 236); /* Fundo verde-relva */
+    color: #ff6f01; /* Texto escuro */
+    min-height: 100vh;
+}
+
+/* Container principal para o layout da página */
+.container-principal {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    min-height: 100%;
+    min-width: 100%;
+}
+
+/* Estilos para o cabeçalho */
+.header-main {
+    background-color: #ff6f01; /*#ff6f01;*/
+    box-shadow: 3px 0 4px rgba(0, 0, 0, 0.3);
+    width: 180px;
+    min-width: 180px; 
+    min-height: 100%; 
+    padding: 1.5rem;
+    box-sizing: border-box;
+    color: #ffffff;
+    display: flex;
+    justify-content: flex-start;
+    margin: 0;
+    align-self: flex-start; 
+    height: 100%;
+    position: fixed;
+}
+
+.header-content {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Estilos para o menu de navegação */
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 2rem;
+    width: 100%;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    font-family:'Inter', sans-serif;
+    font-size: 80px;
+    color: #ffffff;
+    
+}
+.span{
+    text-align: center;
+}
+.nav-logo img {
+    width: 3rem;
+    height: 3rem;
+    margin-right: 0.75rem;
+    border-radius: 0.5rem;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.nav-links li {
+    margin: 0;
+}
+
+.nav-link {
+    font-size: 0.75rem;
+    color: #efeded;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-family: 'Inter', sans-serif;
+    font-weight: bold;
+    text-align: center;
+}
+
+.nav-link2 {
+    font-size: 1.00rem;   
+    font-family: 'Inter', sans-serif;
+    font-weight: bold;
+    text-align: center;
+}
+
+.nav-link:hover {
+    color: #ffa058;
+}
+
+/* Estilos para o título */
+h1 {
+    font-family:'Inter', sans-serif;
+    font-size: 1.5rem;
+    color: #ffffff; /* Amarelo-dourado */
+    margin: 0;
+    flex-grow: 1;
+    text-align: center;
+}
+
+/* Estilos para o conteúdo principal */
+.main-content {
+    background-color: #ff6f01;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+    margin: 25px auto;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    width: 90%;
+    max-width: 1000px;
+    box-sizing: border-box;
+    min-width: 464px;
+}
+
+/* Mensagem de alerta */
+.mensagem-alerta {
+    text-align: center;
+    font-weight: bold;
+    color: #000000; /* Vermelho escuro */
+}
+
+/* Estilos para o formulário de pesquisa */
+.form-pesquisa {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.input-pesquisa {
+    width: 100%;
+    min-width: 100px;
+    padding: 0.5rem;
+    border: 2px solid #ff6f01;
+    border-radius: 0.375rem;
+    background-color: rgb(255, 243, 236); /* Fundo verde-relva */
+
+    color: #333;
+}
+
+.botao-pesquisa {
+    background-color: rgb(255, 243, 236);
+    color: #ffffff;
+    border: 2px solid #ff6f01;
+    border-radius: 0.375rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.botao-pesquisa:hover {
+    background-color: #ff6f01;
+}
+
+/* Estilos para a tabela */
+.tabela-container {
+    overflow-x: auto; /* Permite rolagem em telas pequenas */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    background-color: #ff6f01; /* Amarelo-dourado para a tabela */
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+thead th {
+    font-family: 'Inter', sans-serif;
+    background-color: #ffffff;
+    color: #ff6f01;
+    padding: 0.75rem;
+    text-align: center;
+}
+
+tbody tr {
+    background-color: rgb(255, 243, 236);
+    transition: background-color 0.3s ease;
+}
+
+tbody tr:nth-child(even) {
+    background-color: rgb(255, 243, 236);
+
+}
+
+tbody tr:hover {
+    background-color: #ff8528; /* Cor ao passar o mouse */
+}
+
+td {
+    padding: 0.75rem;
+    border: 1px solid #ff6f01; /* Borda de madeira */
+    text-align: center;
+    color: #333;
+}
+
+/* Imagem dos produtos na tabela */
+.imagem-produto-tabela {
+    width: 80px;
+    height: auto;
+}
+
+/* Estilos para os botões de ação na tabela */
+.form-acoes {
+    display: inline-block;
+    margin: 0 0.25rem;
+}
+
+.botao-acao {
+    font-size: 1.5rem;
+    padding: 0.25rem 0.5rem;
+    border: 2px solid #ebe7e2;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #c1b6ae;
+    
+}
+
+.botoes-tabela{
+    width: 105px;
+}
+
+.incluir{
+    color: #cdc2baf6;
+}
+
+.botao-acao.editar {
+    background-color: #ff6f01;
+}
+
+.botao-acao.editar:hover {
+    background-color: #ff6f01;
+}
+.editar {
+   font-size: 1.5rem;
+    padding: 0.25rem 0.5rem;
+    border: 2px solid #ff6f01;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #ffffff;
+}
+.remover {
+    font-size: 1.5rem;
+    padding: 0.25rem 0.5rem;
+    border: 2px solid #ff6f01;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #ffffff;
+}
+
+.botao-acao.remover {
+    background-color: #ff6f01;
+}
+
+.botao-acao.remover:hover {
+    background-color: #ff6f01;
+}
+
+.botao-acao.botao-incluir {
+    background-color: #ebe7e2;
+}
+
+.botao-acao.botao-incluir:hover {
+    background-color: #c1b6ae;
+}
+
+/* Estilos para a página de login/cadastro */
+.card-login {
+    padding: 2rem;
+    background-color: #ff6f01; /* Fundo de madeira */
+    border: 4px solid #ff6f01;
+    width: 450px;
+    margin: auto;
+    border-radius: 0.5rem;
+    justify-content: center;
+}
+
+.card-title {
+    color: #ffffff;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+}
+
+.form-login {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.input-form {
+    padding: 0.5rem;
+    border: 2px solid #ff6f01;
+    background-color: #ffffff;
+    color: #333;
+    border-radius: 0.375rem;
+    justify-content: center;
+}
+
+.botao-form {
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border: 2px solid #ff6f01;
+    font-weight: bold;
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+.botao-entrar {
+    background-color: #ffffff; /* Verde */
+    color: #ff6f01;;
+}
+
+.botao-entrar:hover {
+    background-color: #ff6f01;
+}
+
+.botao-cadastrar {
+    background-color: #ffffff; /* Azul */
+    color: #ff6f01;
+}
+
+.botao-cadastrar:hover {
+    background-color: #b54900;
+}
+
+.label {
+    color: #ffffff;
+}
+
+.link-claro {
+    display: block;
+    padding: 0.5rem 1rem;
+    background-color: #ff6f01;
+    color: #ffffff;
+    border: 2px solid #ff6f01;
+    border-radius: 0.375rem;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+}
+
+.link-claro:hover {
+    background-color: #b54900;
+}
+
+/* Estilos para a página de produtos em formato de cards */
+.produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.card-produto {
+    background-color: rgb(255, 243, 236); /* Cor de areia */
+    border: 2px solid #ff6f01; /* Borda de madeira */
+    border-radius: 0.5rem;
+    padding: 1rem;
+    text-align: center;
+    transition: transform 0.2s ease-in-out;
+}
+
+.card-produto:hover {
+    transform: translateY(-5px);
+}
+
+.produto-imagem-container {
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.produto-imagem {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0.375rem;
+}
+
+.produto-info {
+    text-align: left;
+    margin-bottom: 1rem;
+}
+
+.produto-nome {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    color: #ff6f01;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.acoes-card {
+    display: flex;
+    justify-content: space-around;
+    gap: 0.5rem;
+}
+
+/* Estilos para o painel de dashboard */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-card {
+    background-color: rgb(255, 243, 236); /* Cor de areia */
+    border: 2px solid #ff6f01; /* Borda de madeira */
+    border-radius: 1rem;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-card-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.25rem;
+    color: #ff6f01;
+    margin-bottom: 0.5rem;
+}
+
+.dashboard-card-value {
+    font-family: 'Inter', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ff6f01;
+}
+
+.acoes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap:8px;
+}
+.container-home{
+    align-self: flex-start;
+}
+
+.nav-logo img {
+    width: 80px;
+    height: 80px;
+
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.pagina-login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.pagina-login .card-login {
+    width: 100%;
+    max-width: 450px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.pagina-login .link-claro {
+    color: #ff6f01;
+}
+
+.pagina-login .botao-entrar:hover {
+    background-color: #dc5e00;
+}
+
+.pagina-login .form-login .link-claro {
+    display: block;
+    padding: 0.5rem 1rem;
+    background-color: #dc5e00; !important;
+    color: #ff6f01 !important;
+    border-radius: 0.375rem;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+}
+
+.pagina-login .form-login .link-claro:hover {
+    background-color: #dc5e00; !important;
+}
+
+.botao-menu {
+    display: none;
+    font-size: 28px;
+    color: lightgoldenrodyellow;
+    background: transparent;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+.estrutura-layout {
+    padding-left: 180px;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+}
+
+@media(max-width:600px){
+    .header-content, .header-main, .nav-link {
+        width: auto;
+        min-width: 10px;
+        max-width: 100px;
+        padding-inline: 0px;
+        align-items: flex-start;
+        justify-content: space-between;
+    }
+    .card-login {
+        max-width: 80%;
+    }
+    .header-content h1 {
+        flex: 1;
+    }
+    footer {
+        padding-left: 50px; 
+    }
+    header{
+        width: 60px;
+        padding: 10px 0;
+        align-items: center;
+        position: relative;
+    }
+    .logo{
+        display: none;
+    }
+    .botao-menu{
+        display: block;
+    }
+    .nav-menu{
+        display: none;
+        position: absolute;
+        top: 20px;
+        left: 40px;
+        width: 140px;
+        margin: 0;
+        background: linear-gradient(180deg, rgb(255, 156, 69));
+        z-index: 100;
+    }
+    .nav-links li{
+        font-size: 0.8rem;
+    }
+    nav.aberto {
+        display: flex;
+    }
+    .nav-menu a {
+        padding: 0 15px;
+    }
+    .nav-menu a:hover {
+        background-color: beige;
+    }
+    .pagina {
+        width: 95%;
+        padding: 25px 15px;
+    }
+    .estrutura-layout {
+        padding-left: 50px; 
+        width: 100%;
+    }
+}
+
