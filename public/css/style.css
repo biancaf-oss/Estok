@@ -175,7 +175,6 @@ h1 {
 /* Estilos para a tabela */
 .tabela-container {
     overflow-x: auto; /* Permite rolagem em telas pequenas */
-    width: 80%; 
     margin: 0 auto;
 }
 
