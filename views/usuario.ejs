@@ -5,7 +5,8 @@
     </form>
     <h1>Usuários</h1>
     <form action="novo_usuario" method="get">
-        <button class="botao-acao incluir">&#43;</button>
+        <button type="submit"  class="botao-acao botao-incluir">&#43;</button>
+         <!-- <button class="bora-testar-obt">&#43;</button> -->
     </form>
 </div>
 <% if (mensagem) { %>
@@ -29,14 +30,31 @@
         <td><%= usuario.id_usuario %></td>
         <td><%= usuario.nome %></td>
         <td><%= usuario.usuario %></td>
-        <td>
-                        <form action="/usuarios/alterar/<%= usuario.id_usuario %>" method="get" class="form-acoes">
-                            <button class="botao-acao editar">&#128393;</button>
-                        </form>
-                        <form action="/usuarios/excluir/<%= usuario.id_usuario %>" method="post" class="form-acoes" onsubmit="return confirm('Tem certeza que deseja excluir este produto?');">
-                            <button class="botao-acao remover">&#128465;</button>
-                        </form>
-                    </td>
+
+    
+      <td class="botoes-tabela">
+    <div class="vamos-testar-adiv">
+
+        <form action="/usuarios/alterar/<%= usuario.id_usuario %>"
+              method="get" class="form-acoes">
+
+            <button class="botao-acao editar">
+                <span class="material-symbols-outlined">stylus</span>
+            </button>
+        </form>
+
+        <form action="/usuarios/excluir/<%= usuario.id_usuario %>"
+              method="post" class="form-acoes"
+              onsubmit="return confirm('Tem certeza que deseja excluir este usuário?');">
+
+            <button class="botao-acao remover">
+                <span class="material-symbols-outlined">delete</span>
+            </button>
+        </form>
+
+    </div>
+</td>
+
         </tr>
         <% }) %>
     </tbody>

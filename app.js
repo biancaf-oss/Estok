@@ -91,7 +91,7 @@ app.get('/logout', (req, res) => {
         }
 
         res.clearCookie('connect.sid');
-        res.redirect('/usuarios/login');
+        res.redirect('/usuarios/logout');
     });
 });
 

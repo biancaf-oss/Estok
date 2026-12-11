@@ -3,10 +3,11 @@
         <input type="text" name="pesquisa" placeholder="Pesquisar" class="input-pesquisa">
         <button class="botao-pesquisa">&#128270;</button>
     </form>
-    <h1>Itens</h1>
+    <h1>Materiais</h1>
     <form action="/produtos/novo_produto" method="get">
-        <button class="botao-acao botao-inlcuir">&#43;</button>
-    </form>
+        <button type="submit" class="botao-acao botao-incluir">&#43;</button>
+          <!-- <button class="bora-testar-obt">&#43;</button> -->
+    </form>     
 </div>
 <% if (mensagem) { %>
     <p class="mensagem-alertar">
@@ -44,14 +45,25 @@
                     </td>
                     <td><img src="<%= produto.imagem %>" alt="Produto" class="imagem-produto-tabela"></td>
                     <td><%= produto.nome_categoria %></td>
-                    <td class="botoes-tabela">
-                        <form action="/produtos/alterar/<%= produto.id_produto %>" method="get" class="form-acoes">
-                            <button class="botao-acao editar">&#128393;</button>
-                        </form>
-                        <form action="/produtos/excluir/<%= produto.id_produto %>" method="post" class="form-acoes" onsubmit="return confirm('Tem certeza que deseja excluir este produto?');">
-                            <button class="botao-acao remover">&#128465;</button>
-                        </form>
-                    </td>
+
+                   <td class="botoes-tabela">
+    <div class="vamos-testar-adiv">
+
+        <form action="/produtos/alterar/<%= produto.id_produto %>" method="get" class="form-acoes">
+            <button class="botao-acao editar">
+                <span class="material-symbols-outlined">stylus</span>
+            </button>
+        </form>
+
+        <form action="/produtos/excluir/<%= produto.id_produto %>" method="post" class="form-acoes" onsubmit="return confirm('Tem certeza que deseja excluir este produto?');">
+            <button class="botao-acao remover">
+                <span class="material-symbols-outlined">delete</span>
+            </button>
+        </form>
+
+    </div>
+</td>
+
                     <!-- <td class="botoes-tabela">
                         <form action="/produtos/alterar/<%= produto.id_produto %>" method="get" class="form-acoes">
                             <button class="botao-acao editar">&#128393;</button>

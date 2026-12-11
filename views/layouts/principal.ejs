@@ -6,6 +6,10 @@
     <title>ESTOK</title>
    <!--Indica o caminho do arquivo css-->
    <link rel="stylesheet" href="/css/style.css">
+   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100,0..1" rel="stylesheet">
+<style>
+    
+</style>
 
 </head>
 <body>
@@ -24,7 +28,7 @@
                         <li><a href="/movimentacoes/listar" class="nav-link">Movimentação</a></li>
                          <li><a href="/movimentacoes/listar_estoque" class="nav-link">Estoque</a></li>
                          <% if (typeof usuarioLogado !== 'undefined' && usuarioLogado) { %> 
-                            <li><a href="/logout" class="nav-link">Sair</a></li>
+                            <li><a href="/usuarios/logout" class="nav-link">Sair</a></li>
                             <% } else { %>
                                 <li><a href="/usuarios/login" class="nav-link">Login</a></li>
                             <% } %>
@@ -33,7 +37,9 @@
                 </nav>
                  <button class="botao-menu" onclick="alterarMenu()">
                     &#9776;
+                    
                 </button>
+
             </div>
         </header>
         <div class="estrutura-layout">

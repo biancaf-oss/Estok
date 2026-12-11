@@ -217,14 +217,21 @@ td {
 
 /* Imagem dos produtos na tabela */
 .imagem-produto-tabela {
-    width: 80px;
-    height: auto;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    background-color: transparent;
 }
 
 /* Estilos para os botões de ação na tabela */
-.form-acoes {
+/* .form-acoes {
     display: inline-block;
     margin: 0 0.25rem;
+} */
+.form-acoes {
+    display: block;
+    margin: 0;
 }
 
 .botao-acao {
@@ -234,16 +241,30 @@ td {
     border-radius: 0.375rem;
     cursor: pointer;
     transition: all 0.2s ease;
-    color: #c1b6ae;
-    
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.botoes-tabela{
+.botoes-tabela {
     width: 105px;
+    text-align: center;
+    vertical-align: middle;
 }
+
+.vamos-testar-adiv {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+
+
 
 .incluir{
-    color: #cdc2baf6;
+    color: #f1efeef6;
 }
 
 .botao-acao.editar {
@@ -281,11 +302,24 @@ td {
 }
 
 .botao-acao.botao-incluir {
-    background-color: #ebe7e2;
+    background-color: #ffffff;
+    color: #ff6f01;
+    border: 2px solid #ff6f01;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
 }
 
 .botao-acao.botao-incluir:hover {
-    background-color: #c1b6ae;
+    background-color: #ff6f01;
+    color: #ffffff;
 }
 
 /* Estilos para a página de login/cadastro */
@@ -293,10 +327,31 @@ td {
     padding: 2rem;
     background-color: #ff6f01; /* Fundo de madeira */
     border: 4px solid #ff6f01;
-    width: 450px;
-    margin: auto;
+    width: 92%;               /* No celular, ocupa 92% da tela sem estourar */
+    max-width: 450px;         /* No computador, mantém o limite exato de 450px */
+    margin: 20px auto;
     border-radius: 0.5rem;
     justify-content: center;
+    box-sizing: border-box;   /* Evita que o padding e a borda aumentem a largura */
+}
+
+/* Ajuste para telas de celular */
+@media (max-width: 600px) {
+    .card-login {
+        width: 95%;
+        padding: 1.2rem;      /* Diminui um pouco o espaço interno para sobrar mais área útil */
+    }
+
+    .card-login h1 {
+        font-size: 1.5rem;    /* Ajusta o tamanho do título no celular */
+    }
+
+    .form-login .input-form,
+    .form-login .botao-form {
+        width: 100%;          /* Garante que inputs e botões caibam perfeitamente dentro do card */
+        box-sizing: border-box;
+        font-size: 16px;      /* Evita zoom automático no iPhone */
+    }
 }
 
 .card-title {
@@ -557,10 +612,16 @@ td {
         padding-inline: 0px;
         align-items: flex-start;
         justify-content: space-between;
-        /* padding-left: 100px; */
     }
     .card-login {
-        max-width: 80%;
+        width: 92%;
+        max-width: 450px;
+        margin: 15px auto;
+        padding: 1.2rem;
+    }
+    .main-content {
+        min-width: unset;
+        width: 95%;
     }
     .header-content h1 {
         flex: 1;
@@ -595,6 +656,7 @@ td {
     }
     nav.aberto {
         display: flex;
+        margin-left: 25px;
     }
     .nav-menu a {
         padding: 0 15px;
@@ -607,7 +669,8 @@ td {
         padding: 25px 15px;
     }
     .estrutura-layout {
-        margin-left: 30px; 
+        padding-left: 60px;
+        margin-left: 0;
         width: 100%;
     }
 }

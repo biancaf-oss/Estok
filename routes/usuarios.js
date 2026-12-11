@@ -168,4 +168,17 @@ router.post('/excluir/:id_usuario', async (req,res)=>{
     }
 });
 
+// Rota para sair do sistema
+router.get('/logout', (req, res) => {
+    req.session.destroy((err) => {
+        if (err) {
+            console.error(err);
+            return res.status(500).send('Erro ao sair do sistema');
+        }
+
+        res.redirect('/');
+    });
+});
+
+
 module.exports = router;

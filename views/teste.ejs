@@ -29,10 +29,16 @@
                     <td><%= categoria.nome %></td>
                     <td>
                         <form action="/categorias/alterar/<%= categoria.id_categoria %>" method="get" class="form-acoes">
-                            <button class="botao-acao editar">&#128393;</button>
+                            <button class="botao-acao editar">
+                                <!-- &#128393; -->
+                                 <span class="material-symbols-outlined">stylus</span>
+                            </button>
                         </form>
                         <form action="/categorias/excluir/<%= categoria.id_categoria %>" method="post" class="form-acoes" onsubmit="return confirm('Tem certeza que deseja excluir a categoria?');">
-                            <button class="botao-acao remover">&#128465;</button>
+                            <button class="botao-acao remover">
+                                <!-- &#128465; -->
+                                 <span class="material-symbols-outlined">delete</span>
+                            </button>
                         </form>
                     </td>
                 </tr>
